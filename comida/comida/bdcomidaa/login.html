@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - Ñam Ñam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <form action="login.php" method="POST" id="loginForm">
+    <h2>¡Bienvenido de vuelta! 🥗</h2>
+    
+    <input type="text" name="usuario" placeholder="Nombre de usuario" required>
+    <input type="password" name="contrasena" placeholder="Contraseña" required>
+    
+    <button type="submit">🔑 Iniciar sesión</button>
+
+    <p style="text-align: center; margin-top: 20px; color: #666; font-size: 0.9em;">
+      ¿No tienes cuenta? <a href="registro.html" style="display: inline; margin: 0; padding: 0; border: none; background: none;">Regístrate aquí</a>
+    </p>
+    
+    <a href="../index.html" style="margin-top: 10px;">🏠 Volver al inicio</a>
+  </form>
+
+  <script>
+    // Efectos visuales para los campos
+    const inputs = document.querySelectorAll('input');
+    inputs.forEach(input => {
+      input.addEventListener('focus', function() {
+        this.style.transform = 'scale(1.02)';
+      });
+      
+      input.addEventListener('blur', function() {
+        this.style.transform = 'scale(1)';
+      });
+    });
+
+    // Validación básica
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      const usuario = document.querySelector('input[name="usuario"]').value.trim();
+      const contrasena = document.querySelector('input[name="contrasena"]').value;
+      
+      if (!usuario || !contrasena) {
+        e.preventDefault();
+        alert('⚠️ Por favor, completa todos los campos');
+      }
+    });
+  </script>
+</body>
+</html>

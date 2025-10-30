@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Ñam Ñam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <form action="registrar.php" method="POST" id="registroForm">
+    <h2>¡Únete a Ñam Ñam!</h2>
+    
+    <input type="text" name="nombre" placeholder="Nombre completo" required minlength="2" maxlength="50">
+    
+    <input type="text" name="usuario" placeholder="Nombre de usuario" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+">
+    
+    <input type="email" name="correo" placeholder="Correo electrónico" required>
+    
+    <input type="password" name="contrasena" placeholder="Contraseña (mín. 6 caracteres)" required minlength="6" maxlength="50">
+
+    <label for="id_rol">Selecciona tu rol:</label>
+    <select name="id_rol" id="id_rol" required>
+      <option value="">-- Elige una opción --</option>
+      <option value="1">🍽️ Usuario (Explorar recetas)</option>
+      <option value="2">👨‍🍳 Administrador (Gestionar contenido)</option>
+    </select>
+    
+    <button type="submit">🚀 Crear mi cuenta</button>
+    
+    <p style="text-align: center; margin-top: 20px; color: #666; font-size: 0.9em;">
+      ¿Ya tienes cuenta? <a href="login.html" style="display: inline; margin: 0; padding: 0; border: none; background: none;">Inicia sesión aquí</a>
+    </p>
+    
+    <a href="../index.html" style="margin-top: 10px;">🏠 Volver al inicio</a>
+  </form>
+
+  <script>
+    // Validación en tiempo real
+    document.getElementById('registroForm').addEventListener('submit', function(e) {
+      const password = document.querySelector('input[name="contrasena"]').value;
+      const usuario = document.querySelector('input[name="usuario"]').value;
+      
+      // Validar contraseña
+      if (password.length < 6) {
+        e.preventDefault();
+        alert('⚠️ La contraseña debe tener al menos 6 caracteres');
+        return;
+      }
+      
+      // Validar usuario (solo letras, números y guiones bajos)
+      if (!/^[a-zA-Z0-9_]+$/.test(usuario)) {
+        e.preventDefault();
+        alert('⚠️ El nombre de usuario solo puede contener letras, números y guiones bajos');
+        return;
+      }
+    });
+
+    // Efectos visuales para los campos
+    const inputs = document.querySelectorAll('input, select');
+    inputs.forEach(input => {
+      input.addEventListener('focus', function() {
+        this.style.transform = 'scale(1.02)';
+      });
+      
+      input.addEventListener('blur', function() {
+        this.style.transform = 'scale(1)';
+      });
+    });
+  </script>
+</body>
+</html>

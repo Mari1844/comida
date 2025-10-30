@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ñam Ñam - Comida Saludable</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    /* === Hero === */
+    .hero {
+      background-color: #2E5939;
+      color: #F8F9FA;
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: #A8D87E;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    /* Botones */
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 32px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn-register {
+      background-color: #2E5939;
+      color: #A8D87E;
+      border-color: #A8D87E;
+    }
+
+    .btn-login {
+      background-color: transparent;
+      color: #F8F9FA;
+      border-color: #F8F9FA;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* === Secciones === */
+    .section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .section.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .section img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .section-content {
+      flex: 1;
+    }
+
+    .section h2 {
+      font-size: 2.2rem;
+      color: #2E5939;
+      margin-bottom: 20px;
+    }
+
+    .section p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #555;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+      .section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .section.reverse {
+        flex-direction: column;
+      }
+      .section img {
+        max-width: 100%;
+      }
+    }
+
+    /* === Footer === */
+    footer {
+      background-color: #2E5939;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .team {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 15px;
+    }
+
+    .social-icons a {
+      font-size: 1.8rem;
+      text-decoration: none;
+    }
+
+    .instagram { color: #E1306C; }
+    .whatsapp { color: #25D366; }
+    .gmail { color: #EA4335; }
+
+    .social-icons a:hover {
+      transform: scale(1.2);
+      transition: transform 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero con botones -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>¡Bienvenido a <span>Ñam Ñam</span>!</h1>
+      <p>Donde cada bocado es una celebración de sabor, energía y bienestar.<br>
+         Descubre recetas deliciosas, nutritivas y fáciles de preparar que te harán decir: <strong>¡Ñam Ñam!</strong></p>
+      
+      <div class="hero-buttons">
+        <a href="bdcomidaa/registro.html" class="btn btn-register">Regístrate</a>
+        <a href="bdcomidaa/login.html" class="btn btn-login">Inicia sesión</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ¿Quiénes somos? -->
+  <section class="section">
+    <img src="iimg/veg6.jpg" alt="Equipo Ñam Ñam" width="420px" height="450px">
+    <div class="section-content">
+      <h2>¿Quiénes somos?</h2>
+      <p>Somos un equipo apasionado por la alimentación consciente y el bienestar. En <strong>Ñam Ñam</strong>, creemos que comer sano no tiene que ser aburrido ni complicado. Nuestra misión es inspirarte a disfrutar de alimentos frescos, naturales y llenos de sabor, sin sacrificar tu salud ni tu paladar.</p>
+    </div>
+  </section>
+
+  <!-- Nuestro objetivo -->
+  <section class="section reverse">
+    <img src="iimg/noveg5.jpg" alt="Objetivo saludable" width="430px" height="450px">
+    <div class="section-content">
+      <h2>Nuestro objetivo</h2>
+      <p>Queremos transformar la forma en que te relacionas con la comida. No se trata solo de dietas, sino de hábitos sostenibles, alegría en la cocina y equilibrio. Nuestro objetivo es que cada persona que visite <strong>Ñam Ñam</strong> salga con una receta nueva, una sonrisa… ¡y ganas de cocinar!</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="team">
+      Creado por: <strong>Kevin Castaño</strong>, <strong>Mariana Puerta</strong>
+    </div>
+    <div class="social-icons">
+      <a href="#" class="instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" class="gmail" title="Gmail"><i class="fas fa-envelope"></i></a>
+    </div>
+  </footer>
+
+</body>
+</html>

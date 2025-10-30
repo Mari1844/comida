@@ -1,0 +1,227 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #2E5939, #A8D87E);
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px 40px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: 95%;
+  max-width: 1200px;
+  margin: 0 auto;
+  border: 1px solid rgba(168, 216, 126, 0.3);
+}
+
+h2 {
+  color: #2E5939;
+  margin-bottom: 15px;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+p {
+  color: #666;
+  font-size: 1.1em;
+  margin-bottom: 25px;
+}
+
+/* === BOTONES === */
+.botones {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  background: linear-gradient(135deg, #2E5939, #A8D87E);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin: 5px;
+  border: 2px solid transparent;
+  font-size: 0.95em;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #A8D87E, #2E5939);
+}
+
+.btn.editar {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  border-color: #007bff;
+}
+
+.btn.editar:hover {
+  background: linear-gradient(135deg, #0056b3, #007bff);
+}
+
+.btn.eliminar {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  border-color: #dc3545;
+}
+
+.btn.eliminar:hover {
+  background: linear-gradient(135deg, #c82333, #dc3545);
+}
+
+.btn.salir {
+  background: linear-gradient(135deg, #6c757d, #5a6268);
+  border-color: #6c757d;
+}
+
+.btn.salir:hover {
+  background: linear-gradient(135deg, #5a6268, #6c757d);
+}
+
+/* === TABLA === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+th, td {
+  padding: 15px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e9ecef;
+}
+
+th {
+  background: linear-gradient(135deg, #2E5939, #A8D87E);
+  color: white;
+  font-weight: 600;
+  font-size: 0.95em;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  color: #495057;
+  font-weight: 500;
+}
+
+tr:nth-child(even) {
+  background-color: rgba(168, 216, 126, 0.05);
+}
+
+tr:hover {
+  background-color: rgba(168, 216, 126, 0.1);
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .panel {
+    padding: 20px;
+    width: 98%;
+  }
+  
+  .botones {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+  
+  table {
+    font-size: 0.85em;
+  }
+  
+  th, td {
+    padding: 10px 8px;
+  }
+  
+  /* Hacer tabla scrollable en móvil */
+  .table-container {
+    overflow-x: auto;
+  }
+}
+
+/* === ESTILOS ADICIONALES PARA SUGERENCIAS === */
+.sugerencia-card {
+  transition: all 0.3s ease;
+  margin-bottom: 15px;
+}
+
+.sugerencia-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.sugerencia-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.estado-badge {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+.form-inline select:focus,
+.form-inline button:focus {
+  outline: 2px solid #A8D87E;
+  outline-offset: 2px;
+}
+
+.stats {
+  animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,520 @@
+* {
+      margin: 0; /*el espacio fuera del borde de esa caja*/
+      padding: 0; /*el espacio dentro de la caja*/
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    
+
+    :root {
+      --verde-oscuro: #1e7e34;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f9f9f9;
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: var(--verde-oscuro);
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      position: fixed;
+      height: 100vh;
+      box-shadow: 3px 0 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .sidebar h1 {
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+
+    .sidebar p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .nav-links {
+      list-style: none;
+      margin-top: 30px;
+    }
+
+    .nav-links li {
+      padding: 12px 0;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .nav-links li:hover {
+      background-color: rgba(255,255,255,0.15);
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .logo {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo img {
+      width: 60px;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    .main-content {
+      flex: 1;
+      margin-left: 250px;
+      padding: 30px;
+      transition: opacity 0.4s;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.6s ease;
+      width: 100%;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #inicio .hero {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    #inicio .hero img {
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .btn {
+      background-color: var(--verde-oscuro);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.3rem;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: transform 0.3s, background 0.3s;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      transform: scale(1.07);
+      background-color: #165c26;
+    }
+
+    /* Formulario con dos botones */
+    .form-container {
+      max-width: 400px;
+      margin: 50px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      
+    }
+
+    .form-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .form-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .section-title {
+      color: var(--verde-oscuro);
+      text-align: center;
+      font-size: 2.8rem;
+      margin: 40px 0 30px;
+      font-weight: bold;
+      
+    }
+
+    .carousel-placeholder {
+    section {
+      display: flex;
+      width: 100%;
+      height: 620px;
+    }
+    section img{
+      width: 0px;
+      flex-grow: 1;
+      object-fit: cover;
+      opacity: .8;
+      transition: .5s ease;
+    }
+    section img:hover{
+      cursor: crosshair;
+      width: 300px;
+      opacity: 1;
+      filter: contrast(120%);
+    }
+
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      width: 350px;
+      height: 320px;
+      perspective: 1000px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      border-radius: 12px;
+    }
+
+    .card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      border-radius: 12px;
+      color: white;
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+    }
+
+    .card-back {
+      background: white;
+      color: #333;
+      transform: rotateY(180deg);
+    }
+
+    .card-front h3 {
+      font-size: 1.3rem;
+    }
+
+    .vegan .card:nth-child(1) .card-front { background: rgb(197, 60, 60); }
+    .vegan .card:nth-child(2) .card-front { background: var(--verde-oscuro); }
+    .vegan .card:nth-child(3) .card-front { background: orange; }
+
+    .no-vegan .card:nth-child(1) .card-front { background: rgb(184, 158, 10); color: #ffffff; }
+    .no-vegan .card:nth-child(2) .card-front { background: #9068be; }
+    .no-vegan .card:nth-child(3) .card-front { background: #22a834; }
+
+    /* Texto e imagen más pegados */
+    .importante {
+      display: flex;
+      align-items: center;
+      gap: 25px; 
+      margin-top: 40px;
+      animation: zoomInMore 1s ease;
+    }
+
+    @keyframes zoomInMore {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .importante img {
+      width: 350px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    .importante-text {
+      max-width: 500px;
+      font-size: 1.1rem;
+    }
+
+    .importante-text h3 {
+      color: var(--verde-oscuro);
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    .calculadoras {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .agua-calculadora {
+      flex: 1;
+      min-width: 300px;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .imagen-rotativa {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .imagen-rotativa img {
+      width: 180px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .tabla-calorias {
+      flex: 1;
+      min-width: 300px;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background-color: var(--verde-oscuro);
+      color: white;
+    }
+
+    /* Calculadora reordenada */
+    .calculadora-celular {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+      max-width: 300px;
+    }
+
+    .calc-btn {
+      padding: 15px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #f0f0f0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .calc-btn.operator {
+      background-color: #1e7e34;
+      color: white;
+    }
+
+    .calc-btn.equals {
+      background-color: #2ecc71;
+      color: white;
+      grid-column: span 2;
+    }
+
+    .calc-display {
+      grid-column: span 4;
+      padding: 15px;
+      font-size: 1.4rem;
+      text-align: right;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .resultado-calorias {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    
+    .espacio-tabla{
+      padding: 20%;
+    }
+
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 80px;
+      }
+      .sidebar h1, .sidebar p, .nav-links li a {
+        font-size: 0.8rem;
+      }
+      .main-content {
+        margin-left: 80px;
+        padding: 15px;
+      }
+      .importante {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+      .importante-text {
+        margin-top: 15px;
+      }
+      .importante img {
+        width: 240px;
+      }
+    }
+
+    /* Estilos generales de la tabla */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Estilo de los encabezados */
+    th {
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px;
+      text-align: left;
+    }
+
+    /* Estilo de las celdas */
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    /* Alternar colores en filas */
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    /* Hover en filas */
+    tr:hover {
+      background-color: #f5f5f5;
+    }
+
+    /* Asegurar que la contraseña no se muestre en texto plano visualmente (opcional) */
+    .password {
+      font-family: monospace;
+      letter-spacing: 4px;
+    }
+
+    
+.form-container {
+  width: 300px; /* Ancho del formulario */
+  margin: 50px auto; /* Centra el formulario en la página */
+  padding: 20px; /* Espacio interno */
+  border: 1px solid #ddd; /* Borde sutil */
+  border-radius: 5px; /* Bordes redondeados */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
+  background-color: #fff; /* Fondo blanco */
+  
+}
+
+/* Agrupar etiquetas e inputs */
+.form-group {
+  margin-bottom: 15px; /* Espacio entre grupos de campos */
+}
+
+/* Estilo de las etiquetas */
+.form-group label {
+  display: block; /* Las etiquetas ocupan su propia línea */
+  margin-bottom: 5px; /* Espacio entre la etiqueta y el input */
+  font-weight: bold; /* Fuente en negrita */
+  color: #333; /* Color del texto */
+}
+
+/* Estilo de los campos de entrada (inputs) */
+.form-group input[type="text"],
+.form-group input[type="password"] {
+  width: 100%; /* El input ocupa todo el ancho del contenedor */
+  padding: 10px; /* Espacio interno del input */
+  border: 1px solid #ccc; /* Borde gris */
+  border-radius: 3px; /* Bordes ligeramente redondeados */
+  box-sizing: border-box; /* Incluye el padding y borde en el ancho total */
+  font-size: 1rem; /* Tamaño de fuente */
+}
+
+/* Estilo de los botones de envío */
+.form-group button {
+  width: 100%; /* Botón ocupa todo el ancho */
+  padding: 10px; /* Espacio interno del botón */
+  background-color: #007bff; /* Color de fondo azul */
+  color: white; /* Texto blanco */
+  border: none; /* Sin borde */
+  border-radius: 3px; /* Bordes redondeados */
+  cursor: pointer; /* Cursor de mano al pasar por encima */
+  font-size: 1rem; /* Tamaño de fuente */
+  transition: background-color 0.3s ease; /* Transición suave al cambiar el color de fondo */
+}
+
+/* Efecto al pasar el cursor sobre el botón */
+.form-group button:hover {
+  background-color: #0056b3; /* Color más oscuro al pasar el ratón */
+}
+
+/* Estilo para cuando un campo está enfocado */
+.form-group input:focus {
+  border-color: #007bff; /* Borde azul al enfocar */
+  outline: none; /* Eliminar el contorno por defecto */
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Sombra azul al enfocar */
+}
+

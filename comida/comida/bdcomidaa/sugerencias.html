@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugerencias - Ñam Ñam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        .sugerencias-header {
+            background: linear-gradient(135deg, #2E5939, #A8D87E);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sugerencias-header::before {
+            content: "💡";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            background: white;
+            padding: 15px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .sugerencias-header h2 {
+            margin: 20px 0 10px 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .sugerencias-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .info-box {
+            background: rgba(168, 216, 126, 0.1);
+            border: 2px solid #A8D87E;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .info-box h3 {
+            color: #2E5939;
+            margin: 0 0 15px 0;
+            font-size: 1.3rem;
+        }
+        
+        .info-box p {
+            color: #666;
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        .suggestion-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .suggestion-type {
+            background: white;
+            border: 2px solid #A8D87E;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .suggestion-type:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(168, 216, 126, 0.3);
+            border-color: #2E5939;
+        }
+        
+        .suggestion-type .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .suggestion-type h4 {
+            color: #2E5939;
+            margin: 0 0 8px 0;
+            font-size: 1.1rem;
+        }
+        
+        .suggestion-type p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid rgba(168, 216, 126, 0.3);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #2E5939;
+            border: 2px solid #A8D87E;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+            min-width: 150px;
+        }
+        
+        .btn-secondary:hover {
+            background: #A8D87E;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(168, 216, 126, 0.3);
+        }
+        
+        @media (max-width: 480px) {
+            .suggestion-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .sugerencias-header h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="sugerencias-header">
+            <h2>¡Comparte tus ideas con nosotros!</h2>
+            <p>Tu opinión nos ayuda a mejorar Ñam Ñam cada día</p>
+        </div>
+        
+        <div class="info-box">
+            <h3> ¿Qué tipo de sugerencias puedes enviar?</h3>
+            <p>Nos encanta escuchar tus ideas para nuevas recetas, mejoras en la plataforma, funcionalidades que te gustaría ver, o cualquier comentario que tengas.</p>
+        </div>
+        
+        <div class="suggestion-types">
+            <div class="suggestion-type">
+                <div class="icon">🍽️</div>
+                <h4>Nuevas Recetas</h4>
+                <p>Sugiere platos que te gustaría ver</p>
+            </div>
+            <div class="suggestion-type">
+                <div class="icon">⚡</div>
+                <h4>Mejoras</h4>
+                <p>Ideas para mejorar la plataforma</p>
+            </div>
+            <div class="suggestion-type">
+                <div class="icon">🎯</div>
+                <h4>Funcionalidades</h4>
+                <p>Nuevas características que necesitas</p>
+            </div>
+            <div class="suggestion-type">
+                <div class="icon">💬</div>
+                <h4>Comentarios</h4>
+                <p>Tu experiencia usando Ñam Ñam</p>
+            </div>
+        </div>
+        
+        <form action="guardar_sugerencia.php" method="POST" id="sugerenciasForm">
+            <input type="hidden" name="id_usuario" value="1">
+            
+            <label for="titulo"> Título de tu sugerencia:</label>
+            <input type="text" 
+                   name="titulo" 
+                   id="titulo"
+                   placeholder="Ej: Nueva receta de smoothie verde" 
+                   required 
+                   maxlength="100">
+            
+            <label for="mensaje"> Cuéntanos tu idea:</label>
+            <textarea name="mensaje" 
+                      id="mensaje"
+                      placeholder="Describe tu sugerencia con el mayor detalle posible. ¡Nos encanta conocer tus ideas!" 
+                      required 
+                      rows="6"
+                      maxlength="1000"></textarea>
+            
+            <button type="submit"> Enviar Sugerencia</button>
+            
+            <div class="btn-group">
+                <a href="../inicio.php" class="btn-secondary">
+                     Volver al Inicio
+                </a>
+                <a href="perfil_usuario.php" class="btn-secondary">
+                     Mi Perfil
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+       
+        const textarea = document.getElementById('mensaje');
+        const maxLength = 1000;
+        
+        
+        const counter = document.createElement('div');
+        counter.style.cssText = `
+            text-align: right;
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        `;
+        textarea.parentNode.insertBefore(counter, textarea.nextSibling);
+        
+        function updateCounter() {
+            const remaining = maxLength - textarea.value.length;
+            counter.textContent = `${textarea.value.length}/${maxLength} caracteres`;
+            
+            if (remaining < 100) {
+                counter.style.color = '#dc3545';
+            } else if (remaining < 200) {
+                counter.style.color = '#ffc107';
+            } else {
+                counter.style.color = '#666';
+            }
+        }
+        
+        textarea.addEventListener('input', updateCounter);
+        updateCounter(); // Inicializar contador
+        
+        
+        document.getElementById('sugerenciasForm').addEventListener('submit', function(e) {
+            const titulo = document.getElementById('titulo').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+            
+            if (!titulo || !mensaje) {
+                e.preventDefault();
+                alert(' Por favor, completa todos los campos');
+                return;
+            }
+            
+            if (titulo.length < 5) {
+                e.preventDefault();
+                alert(' El título debe tener al menos 5 caracteres');
+                return;
+            }
+            
+            if (mensaje.length < 10) {
+                e.preventDefault();
+                alert(' La sugerencia debe tener al menos 10 caracteres');
+                return;
+            }
+        });
+
+        
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+        
+        
+        const suggestionTypes = document.querySelectorAll('.suggestion-type');
+        suggestionTypes.forEach((type, index) => {
+            type.style.animationDelay = `${index * 0.1}s`;
+            type.style.animation = 'slideIn 0.6s ease-out forwards';
+        });
+    </script>
+</body>
+</html>

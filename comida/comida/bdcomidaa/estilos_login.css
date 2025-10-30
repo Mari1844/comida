@@ -1,0 +1,92 @@
+/* === ESTILOS GENERALES === */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #c9f5d4, #f8f9e7);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* === CONTENEDOR === */
+form {
+  background-color: #fff;
+  padding: 40px 45px;
+  border-radius: 15px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* === TÍTULO === */
+h2 {
+  text-align: center;
+  color: #2f6b3e;
+  margin-bottom: 25px;
+  font-size: 1.7em;
+}
+
+/* === CAMPOS === */
+input {
+  border: 1.5px solid #9fd8a3;
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin: 8px 0;
+  font-size: 1em;
+  transition: border 0.3s, box-shadow 0.3s;
+  outline: none;
+}
+
+input:focus {
+  border-color: #5bb974;
+  box-shadow: 0 0 5px rgba(91, 185, 116, 0.4);
+}
+
+/* === BOTÓN === */
+button {
+  background-color: #5bb974;
+  color: white;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #489d5f;
+}
+
+/* === TEXTO ABAJO === */
+p {
+  text-align: center;
+  color: #3a663d;
+  margin-top: 15px;
+}
+
+a {
+  color: #5bb974;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 480px) {
+  form {
+    padding: 25px;
+  }
+  h2 {
+    font-size: 1.4em;
+  }
+}
